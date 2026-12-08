@@ -1,9 +1,72 @@
 [
   {
-    "name": "PLATO Test Release",
-    "tag_name": "v0.0.0",
-    "published_at": "2026-12-08T00:00:00Z",
-    "created_at": "2026-12-08T00:00:00Z",
-    "body": "Testing PLATO release history integration."
+    "name": "v3.13.2026.1106",
+    "tag_name": "v3.13.2026.1106",
+    "published_at": "2026-11-06T23:16:00Z",
+    "created_at": "2026-11-06T23:11:11Z",
+    "body": "- Fixed BATCH running using GROUP permissions\r\n- Completed Sharepoint Upload + AI Analysis - still need to industrialize it a bit before it's widespread available\r\n- Modified showing the file locked by user\r\n- Added some new icons to support more folder names\r\n- Cleaned up some code to be more aligned with current C# syntax\r\n\r\n\r\n**Full Changelog**: https://github.com/BlankSheetStudios/PLATO/compare/v3.12.2026.1016...v3.13.2026.1106"
+  },
+  {
+    "name": "v3.12.2026.1016",
+    "tag_name": "v3.12.2026.1016",
+    "published_at": "2026-10-20T19:56:02Z",
+    "created_at": "2026-10-16T18:41:15Z",
+    "body": "**Full Changelog**: https://github.com/BlankSheetStudios/PLATO/compare/v3.11.2026.0828...v3.12.2026.1016"
+  },
+  {
+    "name": "v3.11.2026.0828",
+    "tag_name": "v3.11.2026.0828",
+    "published_at": "2026-08-28T11:04:34Z",
+    "created_at": "2026-08-28T10:45:01Z",
+    "body": "v3.11.2026.0828\r\n\r\n- Modifications to support connecting to Sharepoint to upload the output files\r\n- Added a splash screen when starting PLATO in hopes that it will keep people from starting the program multiple times.\r\n- Added a mutex to be sure that only 1 copy of PLATO is ever running.  If the user starts a second, it simply switches to the first instead.\r\n- Added AI Stats Form\r\n- Total rewrite of Permissions and association of permissions to Users\r\n    - Added Groups of users\r\n    - Adding association of Queries to Groups of users\r\n    - Removed Permissions button\r\n    - Added Permissions links to all master data forms with links to edit the associations\r\n    - Modified the Execution Form to show queries that are assigned to groups that the user is a member of\r\n- Simplified the Permissions screen - removed the radio buttons and the drop down combobox.  Sped up the progream a good bit as a bonus.\r\n- Modified all forms calling the Permissions form to use consistent naming\r\n- Added Icons to the Main Menu buttons\r\n- Added icons to the menu bar menu items\r\n- Fixed the Permissions form so all assignments work :\r\n- Added enumerated Modes to the Permissions screen to support the simplification and removal of radio buttons\r\n        eQueryByUser, eBatchByUser, eDbByUser, eGroupByUser, eUserByQuery, eUserByBatch, eUserByDb, eUserByGroup, eQueryByGroup, eBatchByGroup, eGroupByQuery, eGroupByBatch\r\n- Added a new UserRight for UsrIsSupport (to allow assigning queries that they don't have permissions to)\r\n- Added a PLATO_STATISTICS table to the database\r\n- Updated the Logger functions to update the new PLATO_STATISTICS table\r\n- Updated the MainMenu Form to show statistics from the PLATO_STATISTICS table\r\n- Added icons to the Query tree views in the Query Form and the Execution Form\r\n- Added icon mapping to match the text of the labels of the folders in the tree views - specific keywords of Folders are mapped to icons\r\n\r\n\r\n**Full Changelog**: https://github.com/BlankSheetStudios/PLATO/compare/v3.10.2026.0812...v3.11.2026.0828"
+  },
+  {
+    "name": "v3.10.2026.0812",
+    "tag_name": "v3.10.2026.0812",
+    "published_at": "2026-08-12T18:13:57Z",
+    "created_at": "2026-08-12T14:33:38Z",
+    "body": "Updates :\r\n- Fixed the program hanging when the query did not return a resultset\r\n- Fixed some form positioning\r\n- Added a popup menu to the ExecutionForm to jump to the Permissions form\r\n- Updated edge cases of the #FORMAT macro that were not working\r\n- Added user validation using Active Directory lookups when creating new users\r\n- Added a screen to audit / remove users who do not exist or who are disabled in Active Directory\r\n- Updated the Permissions form to have a dummy user at the top of the form.  We can now delete the \"- Do Not Use\" user and the form will not confuse people\r\n- Added Copilot analysis of generated export files.  Currently commented out because of Copilot limitations on the amount of data that can be sent as a prompt - we must send a Sharepoint file.   To be continued ... \r\n- Checking before opening export files to be sure the file size is not 0\r\n- When PLATO cannot create a file because it's locked, now looking up who has the file locked and informing the user so that they can tell the other user to close the file\r\n- Added AI_Log table that tracks the number of Prompt tokens, Result tokens, Total tokens, and estimated cost for every call to AI\r\n- Added logging the userid to the Query Revision so that we can tell who made the changes to every query,  This is now visible in the GUI when the user clicks on \"Show History\" for a query.\r\n- Added a \" cumulative view \" to the logging so that we can track the accumulated PLATO usage over time instead of just # of KPIs per day\r\n\r\n**Full Changelog**: https://github.com/2bikes/PLATO/compare/v3.07.2026.0704...v3.10.2026.0812"
+  },
+  {
+    "name": "v3.07.2026.0704",
+    "tag_name": "v3.07.2026.0704",
+    "published_at": "2026-07-06T12:29:06Z",
+    "created_at": "2026-07-02T18:07:54Z",
+    "body": "Added #FORMAT(  ) macro\r\n\r\n**Full Changelog**: https://github.com/2bikes/PLATO/compare/v3.06.2026.0702...v3.07.2026.0704"
+  },
+  {
+    "name": "v3.06.2026.0702",
+    "tag_name": "v3.06.2026.0702",
+    "published_at": "2026-07-02T17:16:58Z",
+    "created_at": "2026-07-02T17:15:11Z",
+    "body": "- Added the #FORMAT directive for formatting number columns\r\n\r\n**Full Changelog**: https://github.com/2bikes/PLATO/compare/v3.05.2026.0630...v3.06.2026.0702"
+  },
+  {
+    "name": "v3.05.2026.0630",
+    "tag_name": "v3.05.2026.0630",
+    "published_at": "2026-06-30T10:02:26Z",
+    "created_at": "2026-06-30T10:00:41Z",
+    "body": "- Fixed user rights for AiQuery\r\n- Added AutoComplete values for new functions\r\n- Replaced the Git API key\r\n\r\n**Full Changelog**: https://github.com/2bikes/PLATO/compare/v3.04.2026.0629...v3.05.2026.0630"
+  },
+  {
+    "name": "v3.04.2026.0629",
+    "tag_name": "v3.04.2026.0629",
+    "published_at": "2026-06-29T10:34:45Z",
+    "created_at": "2026-06-29T10:32:46Z",
+    "body": "- Standardized Colors for the SQL Editors / Viewers\r\n- Made the MainMenu non-minimizable / maximizable\r\n- Added a \"RunQuery\"  right click menu to the QueryForm and the SQL Editor Form\r\n- Moved the Copilot Endpoint back to the APP_SETTINGS (had been hardcoded for debugging)\r\n- Fixed a problem with #FUNCTION - wouldn't find the column if the _ had been converted to a line wrap\r\n- Fixed the #NOFORMATTING directive\r\n- Check for a duplicate query name.  Although not disallowed to have the same name, it's bad form, and will cause problems when trying to run queries from the command line.\r\n\r\n**Full Changelog**: https://github.com/2bikes/PLATO/compare/v3.03.2026.0628...v3.04.2026.0629"
+  },
+  {
+    "name": "v3.03.2026.0628",
+    "tag_name": "v3.03.2026.0628",
+    "published_at": "2026-06-28T10:12:30Z",
+    "created_at": "2026-06-28T10:10:44Z",
+    "body": "- Moved the date parsing to the top so that dates or date components (year, month, day, AUG etc) can be part of the file names, tab names or column names\r\n- fixed the PermissionForm - the user permissions were VERY broken\r\n- Copilot Explain Plan improvements - Now actually returning a result\r\n- Setting the database type so that the recommendations are database-appropriate\r\n- Modified Copilot endpoint\r\n- Cleaned MailTo a bit\r\n- Added AiQueryForm USER_RIGHT setting\r\n\r\n**Full Changelog**: https://github.com/2bikes/PLATO/compare/v3.02.2026.0627...v3.03.2026.0628"
+  },
+  {
+    "name": "v3.02.2026.0627",
+    "tag_name": "v3.02.2026.0627",
+    "published_at": "2026-06-27T20:41:04Z",
+    "created_at": "2026-06-27T18:38:11Z",
+    "body": "- Fixed a problem with the ExcelFileName / ExcelTab being set incorrectly during BATCH runs\r\n- Fixed Mailing - moved outside of SQL loop so that if 1 query has multiple SQL statements it does not send the results file for each SQL statement but waits until all of them are complete.\r\n- Added new Macro #DATEASTEXT that allows inserting the date just about anywhere, using just about any format, using any offset from the current date (or month or year) before it gets handed off to the Execution Engine\r\n- Removed the hardcoding Azure endpoint since it seems Azure is changing from \"completions\" to \"deployments\" and it broke everything\r\n- Fixed the #TITLE macro since the last version broke it\r\n\r\n**Full Changelog**: https://github.com/2bikes/PLATO/compare/v3.01.2026.0622...v3.02.2026.0627"
   }
 ]
